@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAQIB HQ | Official Website</title>
 <meta name="description" content="Official website of SAQIB HQ, a Hindi and English rap artist from Bangladesh. Listen on Spotify, Apple Music, Amazon Music, iHeart and YouTube.">
 <link rel="canonical" href="https://saqib-hq.github.io/">
@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1f2cff">
+<meta name="theme-color" content="#07090f">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="SAQIB HQ | Official Website">
@@ -67,7 +67,20 @@
         "https://www.iheart.com/artist/saqib-hq-44727614/",
         "https://www.instagram.com/saqib.isartist",
         "https://www.facebook.com/SAQIBISO"
-      ]
+      ],
+      "member": { "@id": "https://saqib-hq.github.io/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://saqib-hq.github.io/#person",
+      "name": "MD SAQIB ISLAM",
+      "alternateName": "SAQIB HQ",
+      "url": "https://saqib-hq.github.io/",
+      "image": "https://saqib-hq.github.io/saqib-hq.jpg",
+      "jobTitle": "Rapper",
+      "birthDate": "1993",
+      "height": { "@type": "QuantitativeValue", "value": 168, "unitCode": "CMT" },
+      "memberOf": { "@id": "https://saqib-hq.github.io/#artist" }
     }
   ]
 }
@@ -75,50 +88,108 @@
 
 <style>
   :root {
-    --blue: #1f2cff;
-    --blue-deep: #141ccc;
-    --paper: #f4f2ee;
-    --ink: #0a0a12;
-    --line: rgba(244, 242, 238, 0.35);
+    --bg: #07090f;
+    --panel: #10131c;
+    --text: #eef0f5;
+    --muted: #a3a9b8;
+    --amber: #ffb54a;
+    --line: rgba(238, 240, 245, 0.16);
   }
   * { box-sizing: border-box; }
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
   body {
     margin: 0;
-    background: var(--blue);
-    color: var(--paper);
+    background: var(--bg);
+    color: var(--text);
     font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 1.0625rem;
-    line-height: 1.6;
-    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+    line-height: 1.65;
   }
-  .wrap {
-    max-width: 44rem;
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 92svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    z-index: -2;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(7,9,15,0.35) 0%, rgba(7,9,15,0) 30%, rgba(7,9,15,0.82) 72%, var(--bg) 100%);
+  }
+  .hero-inner {
+    width: 100%;
+    max-width: 62rem;
     margin: 0 auto;
-    padding: 0 1.25rem;
+    padding: 0 1.25rem calc(2.5rem + env(safe-area-inset-bottom, 0px));
   }
-  header { padding: 3rem 0 2rem; }
   h1 {
     font-family: "Anton", Impact, "Arial Narrow Bold", sans-serif;
     font-weight: 400;
-    font-size: clamp(5rem, 26vw, 11rem);
-    line-height: 0.86;
-    letter-spacing: -0.01em;
+    font-size: clamp(3.75rem, 19vw, 9.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
     margin: 0;
-    color: var(--paper);
   }
-  h1 span { display: block; color: var(--ink); }
-  .bio {
-    max-width: 34rem;
-    margin: 1.75rem 0 0;
+  .tagline {
+    margin: 0.75rem 0 1.5rem;
+    font-size: 1.2rem;
+    color: var(--text);
   }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border: 1.5px solid var(--text);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: var(--text); color: var(--bg); }
+  .btn.primary { background: var(--amber); border-color: var(--amber); color: var(--bg); }
+  .btn.primary:hover { background: var(--text); border-color: var(--text); }
+
+  /* Sections */
+  main { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+  section { padding: 3.5rem 0 0.5rem; }
   h2 {
     font-family: "Anton", Impact, "Arial Narrow Bold", sans-serif;
     font-weight: 400;
-    font-size: 1.75rem;
-    letter-spacing: 0.01em;
-    margin: 2.5rem 0 0.5rem;
+    font-size: 2rem;
+    letter-spacing: 0.02em;
+    margin: 0 0 1.25rem;
+    color: var(--amber);
   }
+  .about p { margin: 0 0 1.5rem; max-width: 38rem; }
+  dl {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .fact { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+  dt { color: var(--muted); font-size: 0.95rem; }
+  dd { margin: 0; font-weight: 600; font-size: 1.15rem; }
+
   ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   li { border-bottom: 1px solid var(--line); }
   a.row {
@@ -126,57 +197,85 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 1rem;
-    padding: 1rem 0.25rem;
-    color: inherit;
+    padding: 1.05rem 0.5rem;
+    min-height: 3.5rem;
     text-decoration: none;
     font-weight: 600;
     font-size: 1.25rem;
-    min-height: 3.25rem;
   }
-  a.row small {
-    font-weight: 400;
+  a.row small { font-weight: 400; font-size: 0.95rem; color: var(--muted); }
+  a.row:hover, a.row:focus-visible { background: var(--panel); }
+  a.row:hover small, a.row:focus-visible small { color: var(--amber); }
+  a.row:focus-visible { outline-offset: -3px; }
+
+  footer {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 3.5rem 1.25rem calc(2.5rem + env(safe-area-inset-bottom, 0px));
+    color: var(--muted);
     font-size: 0.95rem;
-    opacity: 0.8;
   }
-  a.row:hover, a.row:focus-visible {
-    background: var(--paper);
-    color: var(--blue-deep);
+
+  @media (min-width: 48rem) {
+    .hero { min-height: 88vh; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start; }
+    .about p { margin-bottom: 0; }
   }
-  a:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
-  footer { padding: 3rem 0 2.5rem; font-size: 0.95rem; opacity: 0.85; }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>SAQIB <span>HQ</span></h1>
-      <p class="bio">SAQIB HQ is a rap artist from Bangladesh who has been making music for over 10 years. He raps in Hindi and English, and his music is available on Spotify, Apple Music, Amazon Music, iHeart and YouTube.</p>
-    </header>
+  <header class="hero">
+    <img src="/saqib-hq.jpg" width="1200" height="1200" alt="SAQIB HQ standing in front of a black car on a night street, with his crew behind him">
+    <div class="hero-inner">
+      <h1>SAQIB HQ</h1>
+      <p class="tagline">Hindi and English rap from Bangladesh</p>
+      <div class="cta">
+        <a class="btn primary" rel="me noopener" href="https://open.spotify.com/artist/3O3pjBnLyw3Q3cgwRP10Vv">Listen on Spotify</a>
+        <a class="btn" rel="me noopener" href="https://music.apple.com/es/artist/saqib-hq/1779770048">Apple Music</a>
+        <a class="btn" rel="me noopener" href="https://www.youtube.com/@saqibhq">YouTube</a>
+      </div>
+    </div>
+  </header>
 
-    <main>
-      <section aria-labelledby="listen">
-        <h2 id="listen">Listen</h2>
-        <ul>
-          <li><a class="row" rel="me noopener" href="https://www.youtube.com/@saqibhq">YouTube <small>Open channel</small></a></li>
-          <li><a class="row" rel="me noopener" href="https://open.spotify.com/artist/3O3pjBnLyw3Q3cgwRP10Vv">Spotify <small>Open artist page</small></a></li>
-          <li><a class="row" rel="me noopener" href="https://music.apple.com/es/artist/saqib-hq/1779770048">Apple Music <small>Open artist page</small></a></li>
-          <li><a class="row" rel="me noopener" href="https://www.amazon.com/music/player/artists/B0DN285TBQ/saqib-hq">Amazon Music <small>Open artist page</small></a></li>
-          <li><a class="row" rel="me noopener" href="https://www.iheart.com/artist/saqib-hq-44727614/">iHeart <small>Open artist page</small></a></li>
-        </ul>
-      </section>
+  <main>
+    <section class="about" aria-labelledby="about">
+      <h2 id="about">About</h2>
+      <div class="about-grid">
+        <p>SAQIB HQ is a rap artist from Bangladesh who has been making music for over 10 years. He raps in Hindi and English, and his music is available on Spotify, Apple Music, Amazon Music, iHeart and YouTube.</p>
+        <dl>
+          <div class="fact"><dt>Full name</dt><dd>MD SAQIB ISLAM</dd></div>
+          <div class="fact"><dt>Born</dt><dd>1993</dd></div>
+          <div class="fact"><dt>Height</dt><dd>168 cm</dd></div>
+          <div class="fact"><dt>Country</dt><dd>Bangladesh</dd></div>
+          <div class="fact"><dt>Genre</dt><dd>Rap, Hip hop</dd></div>
+          <div class="fact"><dt>Languages</dt><dd>Hindi, English</dd></div>
+          <div class="fact"><dt>Making music for</dt><dd>Over 10 years</dd></div>
+        </dl>
+      </div>
+    </section>
 
-      <section aria-labelledby="follow">
-        <h2 id="follow">Follow</h2>
-        <ul>
-          <li><a class="row" rel="me noopener" href="https://www.instagram.com/saqib.isartist">Instagram <small>@saqib.isartist</small></a></li>
-          <li><a class="row" rel="me noopener" href="https://www.facebook.com/SAQIBISO">Facebook <small>Open page</small></a></li>
-        </ul>
-      </section>
-    </main>
+    <section aria-labelledby="listen">
+      <h2 id="listen">Listen</h2>
+      <ul>
+        <li><a class="row" rel="me noopener" href="https://open.spotify.com/artist/3O3pjBnLyw3Q3cgwRP10Vv">Spotify <small>Open artist page</small></a></li>
+        <li><a class="row" rel="me noopener" href="https://music.apple.com/es/artist/saqib-hq/1779770048">Apple Music <small>Open artist page</small></a></li>
+        <li><a class="row" rel="me noopener" href="https://www.youtube.com/@saqibhq">YouTube <small>Open channel</small></a></li>
+        <li><a class="row" rel="me noopener" href="https://www.amazon.com/music/player/artists/B0DN285TBQ/saqib-hq">Amazon Music <small>Open artist page</small></a></li>
+        <li><a class="row" rel="me noopener" href="https://www.iheart.com/artist/saqib-hq-44727614/">iHeart <small>Open artist page</small></a></li>
+      </ul>
+    </section>
 
-    <footer>
-      <p>&copy; 2026 SAQIB HQ. All rights reserved.</p>
-    </footer>
-  </div>
+    <section aria-labelledby="follow">
+      <h2 id="follow">Follow</h2>
+      <ul>
+        <li><a class="row" rel="me noopener" href="https://www.instagram.com/saqib.isartist">Instagram <small>@saqib.isartist</small></a></li>
+        <li><a class="row" rel="me noopener" href="https://www.facebook.com/SAQIBISO">Facebook <small>Open page</small></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 SAQIB HQ. All rights reserved.</p>
+  </footer>
 </body>
 </html>

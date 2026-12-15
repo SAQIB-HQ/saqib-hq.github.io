@@ -87,145 +87,55 @@
 </script>
 
 <style>
-  :root {
-    --bg: #07090f;
-    --panel: #10131c;
-    --text: #eef0f5;
-    --muted: #a3a9b8;
-    --amber: #ffb54a;
-    --line: rgba(238, 240, 245, 0.16);
-  }
+  :root { --bg:#07090f; --panel:#10131c; --text:#eef0f5; --muted:#a3a9b8; --amber:#ffb54a; --line:rgba(238,240,245,.16); --bass:0; --beat:0; }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 1.0625rem;
-    line-height: 1.65;
-  }
-  a { color: inherit; }
-  a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; font-size:1.0625rem; line-height:1.65; padding-bottom:env(safe-area-inset-bottom,0px); }
+  body::before { content:""; position:fixed; left:0; right:0; bottom:0; height:60vh; z-index:-1; pointer-events:none; background:radial-gradient(60% 100% at 50% 100%, rgba(255,181,74,calc(.05 + var(--bass)*.28)), transparent); }
+  a { color:inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--amber); outline-offset:3px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 
-  /* Hero */
-  .hero {
-    position: relative;
-    min-height: 92svh;
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .hero img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 30%;
-    z-index: -2;
-  }
-  .hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(to bottom, rgba(7,9,15,0.35) 0%, rgba(7,9,15,0) 30%, rgba(7,9,15,0.82) 72%, var(--bg) 100%);
-  }
-  .hero-inner {
-    width: 100%;
-    max-width: 62rem;
-    margin: 0 auto;
-    padding: 0 1.25rem calc(2.5rem + env(safe-area-inset-bottom, 0px));
-  }
-  h1 {
-    font-family: "Anton", Impact, "Arial Narrow Bold", sans-serif;
-    font-weight: 400;
-    font-size: clamp(3.75rem, 19vw, 9.5rem);
-    line-height: 0.95;
-    letter-spacing: 0.01em;
-    margin: 0;
-  }
-  .tagline {
-    margin: 0.75rem 0 1.5rem;
-    font-size: 1.2rem;
-    color: var(--text);
-  }
-  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    min-height: 3rem;
-    padding: 0 1.4rem;
-    border: 1.5px solid var(--text);
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
-  }
-  .btn:hover { background: var(--text); color: var(--bg); }
-  .btn.primary { background: var(--amber); border-color: var(--amber); color: var(--bg); }
-  .btn.primary:hover { background: var(--text); border-color: var(--text); }
+  .hero { position:relative; min-height:100svh; display:flex; align-items:flex-end; overflow:hidden; isolation:isolate; }
+  .hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; z-index:-2; transform:scale(calc(1.03 + var(--bass)*.06)); }
+  .hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to bottom, rgba(7,9,15,.35) 0%, rgba(7,9,15,0) 30%, rgba(7,9,15,.8) 75%, var(--bg) 100%); }
+  .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(70% 60% at 50% 100%, var(--amber), transparent); opacity:calc(var(--beat)*.3); pointer-events:none; }
+  #viz { position:absolute; left:0; bottom:0; width:100%; height:42%; z-index:0; pointer-events:none; }
+  .hero-inner { position:relative; z-index:1; width:100%; max-width:62rem; margin:0 auto; padding:0 1.25rem calc(2.5rem + env(safe-area-inset-bottom,0px)); }
+  h1 { font-family:"Anton",Impact,"Arial Narrow Bold",sans-serif; font-weight:400; font-size:clamp(3.75rem,19vw,9.5rem); line-height:.95; letter-spacing:.01em; margin:0; }
+  h1 .l { display:inline-block; transform-origin:50% 100%; will-change:transform; }
+  .tagline { margin:.75rem 0 1.5rem; font-size:1.2rem; }
+  .cta { display:flex; flex-wrap:wrap; gap:.75rem; }
+  .btn { display:inline-flex; align-items:center; gap:.5rem; min-height:3rem; padding:0 1.4rem; border:1.5px solid var(--text); border-radius:999px; background:none; color:var(--text); font:inherit; font-weight:600; text-decoration:none; cursor:pointer; transition:background-color .15s,color .15s,border-color .15s; }
+  .btn:hover { background:var(--text); color:var(--bg); }
+  .btn.primary { background:var(--amber); border-color:var(--amber); color:var(--bg); }
+  .btn.primary:hover { background:var(--text); border-color:var(--text); }
 
-  /* Sections */
-  main { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
-  section { padding: 3.5rem 0 0.5rem; }
-  h2 {
-    font-family: "Anton", Impact, "Arial Narrow Bold", sans-serif;
-    font-weight: 400;
-    font-size: 2rem;
-    letter-spacing: 0.02em;
-    margin: 0 0 1.25rem;
-    color: var(--amber);
-  }
-  .about p { margin: 0 0 1.5rem; max-width: 38rem; }
-  dl {
-    display: grid;
-    grid-template-columns: 1fr;
-    margin: 0;
-    border-top: 1px solid var(--line);
-  }
-  .fact { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
-  dt { color: var(--muted); font-size: 0.95rem; }
-  dd { margin: 0; font-weight: 600; font-size: 1.15rem; }
+  main { max-width:62rem; margin:0 auto; padding:0 1.25rem; }
+  section { padding:4rem 0 .5rem; }
+  h2 { font-family:"Anton",Impact,"Arial Narrow Bold",sans-serif; font-weight:400; font-size:2.25rem; letter-spacing:.02em; margin:0 0 1.25rem; color:var(--amber); }
+  .about p { margin:0 0 1.5rem; max-width:38rem; }
+  dl { display:flex; flex-wrap:wrap; gap:.6rem; margin:0; }
+  .fact { padding:.5rem 1rem; border:1px solid var(--line); border-radius:999px; display:flex; gap:.6rem; align-items:baseline; }
+  dt { color:var(--muted); font-size:.9rem; }
+  dd { margin:0; font-weight:600; }
 
-  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  li { border-bottom: 1px solid var(--line); }
-  a.row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 1.05rem 0.5rem;
-    min-height: 3.5rem;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 1.25rem;
-  }
-  a.row small { font-weight: 400; font-size: 0.95rem; color: var(--muted); }
-  a.row:hover, a.row:focus-visible { background: var(--panel); }
-  a.row:hover small, a.row:focus-visible small { color: var(--amber); }
-  a.row:focus-visible { outline-offset: -3px; }
+  ul { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  li { border-bottom:1px solid var(--line); }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr)); gap:.75rem; }
+  .tiles a { display:flex; align-items:center; min-height:4rem; padding:0 1.25rem; border:1px solid var(--line); border-radius:.75rem; font-weight:600; font-size:1.15rem; text-decoration:none; transition:background-color .2s,color .2s,border-color .2s,transform .2s; }
+  .tiles a:hover, .tiles a:focus-visible { background:var(--amber); border-color:var(--amber); color:var(--bg); transform:translateY(-3px); }
+  footer { max-width:62rem; margin:0 auto; padding:3.5rem 1.25rem 1rem; color:var(--muted); font-size:.95rem; }
 
-  footer {
-    max-width: 62rem;
-    margin: 0 auto;
-    padding: 3.5rem 1.25rem calc(2.5rem + env(safe-area-inset-bottom, 0px));
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
 
-  @media (min-width: 48rem) {
-    .hero { min-height: 88vh; }
-    .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start; }
-    .about p { margin-bottom: 0; }
-  }
+  @media (min-width:48rem) { .about-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:3rem; align-items:start; } .about p { margin-bottom:0; } }
+  @media (prefers-reduced-motion:reduce) { .hero img { transform:none; } .hero::before, body::before { display:none; } html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
-  <header class="hero">
+  <header class="hero" id="hero">
     <img src="/saqib-hq.jpg" width="1200" height="1200" alt="SAQIB HQ standing in front of a black car on a night street, with his crew behind him">
+    <canvas id="viz" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <h1>SAQIB HQ</h1>
       <p class="tagline">Hindi and English rap from Bangladesh</p>
@@ -238,6 +148,18 @@
   </header>
 
   <main>
+
+    <section aria-labelledby="stream">
+      <h2 id="stream">Stream</h2>
+      <div class="tiles">
+        <a rel="me noopener" href="https://open.spotify.com/artist/3O3pjBnLyw3Q3cgwRP10Vv">Spotify</a>
+        <a rel="me noopener" href="https://music.apple.com/es/artist/saqib-hq/1779770048">Apple Music</a>
+        <a rel="me noopener" href="https://www.youtube.com/@saqibhq">YouTube</a>
+        <a rel="me noopener" href="https://www.amazon.com/music/player/artists/B0DN285TBQ/saqib-hq">Amazon Music</a>
+        <a rel="me noopener" href="https://www.iheart.com/artist/saqib-hq-44727614/">iHeart</a>
+      </div>
+    </section>
+
     <section class="about" aria-labelledby="about">
       <h2 id="about">About</h2>
       <div class="about-grid">
@@ -254,28 +176,72 @@
       </div>
     </section>
 
-    <section aria-labelledby="listen">
-      <h2 id="listen">Listen</h2>
-      <ul>
-        <li><a class="row" rel="me noopener" href="https://open.spotify.com/artist/3O3pjBnLyw3Q3cgwRP10Vv">Spotify <small>Open artist page</small></a></li>
-        <li><a class="row" rel="me noopener" href="https://music.apple.com/es/artist/saqib-hq/1779770048">Apple Music <small>Open artist page</small></a></li>
-        <li><a class="row" rel="me noopener" href="https://www.youtube.com/@saqibhq">YouTube <small>Open channel</small></a></li>
-        <li><a class="row" rel="me noopener" href="https://www.amazon.com/music/player/artists/B0DN285TBQ/saqib-hq">Amazon Music <small>Open artist page</small></a></li>
-        <li><a class="row" rel="me noopener" href="https://www.iheart.com/artist/saqib-hq-44727614/">iHeart <small>Open artist page</small></a></li>
-      </ul>
-    </section>
-
     <section aria-labelledby="follow">
       <h2 id="follow">Follow</h2>
-      <ul>
-        <li><a class="row" rel="me noopener" href="https://www.instagram.com/saqib.isartist">Instagram <small>@saqib.isartist</small></a></li>
-        <li><a class="row" rel="me noopener" href="https://www.facebook.com/SAQIBISO">Facebook <small>Open page</small></a></li>
-      </ul>
+      <div class="tiles">
+        <a rel="me noopener" href="https://www.instagram.com/saqib.isartist">Instagram</a>
+        <a rel="me noopener" href="https://www.facebook.com/SAQIBISO">Facebook</a>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 SAQIB HQ. All rights reserved.</p>
-  </footer>
+  <footer><p>&copy; 2026 SAQIB HQ. All rights reserved.</p></footer>
+
+
+<script>
+(function () {
+  var BPM = 92; // change this to match your song speed
+  var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+
+  // Split the title so each letter dances to its own band
+  var h1 = document.querySelector("h1"), label = h1.textContent, letters = [];
+  h1.setAttribute("aria-label", label); h1.textContent = "";
+  Array.from(label).forEach(function (c) {
+    if (c === " ") { h1.appendChild(document.createTextNode(" ")); return; }
+    var s = document.createElement("span"); s.className = "l"; s.setAttribute("aria-hidden", "true"); s.textContent = c;
+    h1.appendChild(s); letters.push(s);
+  });
+
+  var cv = document.getElementById("viz"), g = cv.getContext("2d"), W = 0, H = 0, N = 48;
+  var smooth = [0, 0, 0, 0, 0, 0, 0, 0];
+  function size() {
+    var d = window.devicePixelRatio || 1;
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+  }
+  size(); addEventListener("resize", size);
+  function env(p, k) { return Math.exp(-p * k); }
+
+  function frame(ts) {
+    // A looping boom-bap pattern: kick on 1 and 3 (plus a ghost kick), snare on 2 and 4, hats on every eighth
+    var beats = ts / 1000 * BPM / 60, p = beats % 1, bar = Math.floor(beats) % 4, eighth = (beats * 2) % 1;
+    var kick = (bar === 0 || bar === 2) ? env(p, 5) : (bar === 1 && p >= .5 ? env(p - .5, 6) * .8 : 0);
+    var snare = (bar === 1 || bar === 3) ? env(p, 7) : 0;
+    var hat = env(eighth, 10) * .6;
+    var bassline = .35 + .25 * Math.sin(beats * Math.PI / 2);
+    var t = [kick, kick * .8 + bassline * .3, bassline, bassline * .6 + snare * .4, snare, snare * .6 + hat * .3, hat, hat * .8], b, i;
+    for (b = 0; b < 8; b++) smooth[b] += ((t[b] + .06) - smooth[b]) * .5;
+
+    root.style.setProperty("--bass", Math.min(1, kick * .8 + .05).toFixed(3));
+    root.style.setProperty("--beat", Math.max(kick, snare * .6).toFixed(3));
+    if (!RM) {
+      letters.forEach(function (l, k) { var v = smooth[k % 8]; l.style.transform = "translateY(" + (-v * .1).toFixed(3) + "em) scaleY(" + (1 + v * .22).toFixed(3) + ")"; });
+      g.clearRect(0, 0, W, H);
+      var st = W / (N * 2), cx = W / 2;
+      for (i = 0; i < N; i++) {
+        var x = i / (N - 1) * 7, lo = Math.floor(x), f = x - lo;
+        var v = smooth[lo] * (1 - f) + smooth[Math.min(7, lo + 1)] * f + .04 * Math.sin(ts / 200 + i);
+        v = Math.max(0, Math.min(1, v));
+        var bh = Math.max(3, v * H * .95);
+        g.fillStyle = "rgba(255,181,74," + (.35 + v * .6).toFixed(2) + ")";
+        g.fillRect(cx + i * st, H - bh, st * .62, bh);
+        g.fillRect(cx - (i + 1) * st, H - bh, st * .62, bh);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
